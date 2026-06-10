@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Allia Health — Patient onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/allia-tokens.css" />
+  <link rel="stylesheet" href="onboarding.css" />
+  <style> html, body { margin: 0; height: 100%; background: #f0eee9; } </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!--
+    Resilient module loader. The in-browser Babel transformer's own src-fetch
+    is flaky under load: a single failed fetch of a module used to blank the
+    whole page. Instead we fetch each module ourselves WITH RETRY, then inject
+    them as inline babel scripts in a guaranteed order and transform once. No
+    module can run before its dependencies exist, and a transient network blip
+    just retries rather than crashing the deliverable.
+  -->
+  <script>
+    (function () {
+      var MODULES = ['design-canvas.jsx', 'ob-kit.jsx', 'flowA.jsx', 'app.jsx'];
+
+      function fetchWithRetry(url, tries) {
+        return new Promise(function (resolve, reject) {
+          var attempt = 0;
+          function go() {
+            attempt++;
+            fetch(url, { cache: 'reload' })
+              .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+              .then(resolve)
+              .catch(function (err) {
+                if (attempt >= tries) reject(err);
+                else setTimeout(go, 200 * attempt);
+              });
+          }
+          go();
+        });
+      }
+
+      function showError() {
+        var root = document.getElementById('root');
+        if (root) root.innerHTML =
+          '<div style="font-family:Source Sans 3,sans-serif;color:#18363A;max-width:380px;' +
+          'margin:18vh auto;text-align:center;padding:0 24px">' +
+          '<div style="font-family:Source Serif 4,serif;font-size:24px;font-weight:600;margin-bottom:10px">' +
+          'Couldn\u2019t finish loading</div>' +
+          '<p style="color:#5A6B6A;line-height:1.5;margin:0 0 18px">A file didn\u2019t load. ' +
+          'Please refresh the page.</p>' +
+          '<button onclick="location.reload()" style="background:#2E959E;color:#fff;border:none;' +
+          'border-radius:8px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer">Refresh</button>' +
+          '</div>';
+      }
+
+      function boot() {
+        Promise.all(MODULES.map(function (m) { return fetchWithRetry(m, 6); }))
+          .then(function (sources) {
+            sources.forEach(function (src) {
+              var el = document.createElement('script');
+              el.type = 'text/babel';
+              el.setAttribute('data-presets', 'react');
+              el.textContent = src;
+              document.body.appendChild(el);
+            });
+            if (window.Babel && Babel.transformScriptTags) Babel.transformScriptTags();
+            else showError();
+          })
+          .catch(showError);
+      }
+
+      // Wait until the Babel global is ready (CDN script may still be parsing).
+      (function waitForBabel(n) {
+        if (window.Babel && Babel.transformScriptTags) boot();
+        else if (n > 100) showError();
+        else setTimeout(function () { waitForBabel(n + 1); }, 50);
+      })(0);
+    })();
+  </script>
+</body>
+</html>

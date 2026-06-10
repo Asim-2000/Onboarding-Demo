@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 32" fill="none">
+  <defs>
+    <linearGradient id="allia-mark" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B3E43"></stop>
+      <stop offset="1" stop-color="#00909A"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="12.5" cy="15.5" r="12.5" fill="url(#allia-mark)"></circle>
+  <text x="33" y="24" font-family="&#39;Grenette Pro&#39;, &#39;Source Serif Pro&#39;, Georgia, serif" font-weight="700" font-size="24" fill="#20595F">Allia Health</text>
+</svg>

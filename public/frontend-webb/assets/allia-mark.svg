@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="allia-m" x1="16" y1="0" x2="16" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B3E43"></stop>
+      <stop offset="1" stop-color="#00909A"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="16" cy="16" r="16" fill="url(#allia-m)"></circle>
+</svg>

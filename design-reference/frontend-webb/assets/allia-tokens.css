@@ -1,0 +1,286 @@
+/* ============================================================
+   Allia Health — Design Tokens
+   Clinician Portal / EHR for mental health
+   ============================================================
+   Import alongside your page:
+     <link rel="stylesheet" href="colors_and_type.css">
+     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+   Fonts: Source Sans Pro / Source Serif Pro are the shipped Figma fonts.
+   Google Fonts now ships them as Source Sans 3 / Source Serif 4
+   — metrically and visually identical for our purposes.
+   Grenette Pro (used in logo + hero cover) is a commercial display
+   serif; we substitute Source Serif 4 at display sizes. Flag to user
+   if exact Grenette files are required.
+============================================================ */
+
+:root {
+  /* --------------------------------------------------------
+     COLORS — Brand
+     -------------------------------------------------------- */
+  --brand-primary:           #2E959E; /* Teal 500 — signature brand color */
+  --brand-primary-strong:    #18363A; /* Teal 800-ish, used on primary text + dark logo */
+  --brand-secondary:         #AC8E63; /* Warm sand 500 */
+  --brand-gradient-start:    #0B3E43; /* Logo mark gradient top */
+  --brand-gradient-end:      #00909A; /* Logo mark gradient bottom */
+  --brand-gradient:          linear-gradient(180deg, var(--brand-gradient-start) 0%, var(--brand-gradient-end) 100%);
+
+  /* Primary (teal) scale — the spine of the UI */
+  --primary-50:   #E5F8F8;
+  --primary-100:  #D3F4F3;
+  --primary-200:  #A8E7E7;
+  --primary-300:  #74D1D4;
+  --primary-400:  #5DAAB1;
+  --primary-500:  #2E959E;   /* = --brand-primary */
+  --primary-600:  #1F5F66;   /* hover */
+  --primary-700:  #20595F;   /* logo text */
+  --primary-800:  #18363A;   /* strong */
+  --primary-900:  #0B1E20;
+  --primary-950:  #050F10;
+
+  /* Secondary (warm sand / clay) scale — quiet accents, tags, illustrations */
+  --secondary-50:   #F7F4EF;
+  --secondary-100:  #E6DDD0;
+  --secondary-200:  #DED2C1;
+  --secondary-300:  #CDBBA1;
+  --secondary-400:  #BDA582;
+  --secondary-500:  #AC8E63;
+  --secondary-600:  #9B8059;
+  --secondary-700:  #786345;
+  --secondary-800:  #67553B;
+  --secondary-900:  #453928;
+
+  /* --------------------------------------------------------
+     COLORS — Surface
+     -------------------------------------------------------- */
+  --surface-app:        #F0F0EE;   /* outer app background */
+  --surface-fg:         #F5F5F4;   /* foreground sheet */
+  --surface-card:       #FFFFFF;   /* card */
+  --surface-raised:     #FFFFFF;
+  --surface-sunken:     #F6F7F8;
+
+  /* --------------------------------------------------------
+     COLORS — Text & Icons
+     -------------------------------------------------------- */
+  --fg-1:           #0A0A0A;   /* primary */
+  --fg-2:           #474747;   /* secondary */
+  --fg-3:           #6B7280;   /* tertiary */
+  --fg-muted:       #BABABA;
+  --fg-inverse:     #FFFFFF;
+  --fg-link:        #317AE2;   /* active / link */
+  --fg-link-muted:  #BDD4F5;
+
+  /* --------------------------------------------------------
+     COLORS — Borders
+     -------------------------------------------------------- */
+  --border-subtle:  #E4E6E9;
+  --border-default: #C8CCD2;
+  --border-strong:  #919191;
+  --border-focus:   var(--primary-500);
+
+  /* --------------------------------------------------------
+     COLORS — Semantic (Status)
+     -------------------------------------------------------- */
+  --info-default:    #317AE2;
+  --info-strong:     #2F6EC5;
+  --info-bg:         #DEEAFA;
+  --info-bg-light:   #EFF5FD;
+  --info-border:     #BDD4F5;
+
+  --positive-default: #119143;
+  --positive-strong:  #017737;
+  --positive-hover:   #2AAA51;
+  --positive-bg:      #D1F5CE;
+  --positive-bg-light:#E3FAE1;
+  --positive-border:  #6FD27A;
+
+  --warning-default:  #FFAB00;
+  --warning-strong:   #DF971C;
+  --warning-bg:       #FFEFAD;
+  --warning-bg-light: #FFF7D6;
+  --warning-border:   #FFDF5C;
+
+  --negative-default: #F94839;
+  --negative-strong:  #D64236;
+  --negative-hover:   #FA5E51;
+  --negative-bg:      #FEE2DF;
+  --negative-bg-light:#FFF1F0;
+  --negative-border:  #FDC4BF;
+
+  /* --------------------------------------------------------
+     TYPOGRAPHY — Families
+     -------------------------------------------------------- */
+  --font-display: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-sans:    "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-logo:    "Grenette Pro", "Source Serif 4", "Source Serif Pro", Georgia, serif;
+
+  /* Weights */
+  --w-light:    300;
+  --w-regular:  400;
+  --w-medium:   500;
+  --w-semibold: 600;
+  --w-bold:     700;
+
+  /* --------------------------------------------------------
+     TYPOGRAPHY — Type scale
+     Display family is Source Serif; body family is Source Sans.
+     -------------------------------------------------------- */
+  /* Display — serif, used for page titles, hero, quotes */
+  --display-2xl-size:  72px;  --display-2xl-lh:  90px;
+  --display-xl-size:   60px;  --display-xl-lh:   72px;
+  --display-lg-size:   48px;  --display-lg-lh:   60px;
+  --display-md-size:   36px;  --display-md-lh:   44px;
+  --display-sm-size:   30px;  --display-sm-lh:   38px;
+  --display-xs-size:   24px;  --display-xs-lh:   32px;
+
+  /* Body — sans */
+  --text-xl-size:   20px;  --text-xl-lh:   30px;
+  --text-lg-size:   18px;  --text-lg-lh:   28px;
+  --text-md-size:   16px;  --text-md-lh:   24px;   /* base body */
+  --text-sm-size:   14px;  --text-sm-lh:   20px;   /* dominant UI size */
+  --text-xs-size:   12px;  --text-xs-lh:   18px;
+
+  /* --------------------------------------------------------
+     SPACING — base 4, Tailwind-compatible
+     -------------------------------------------------------- */
+  --space-0:   0;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32:  128px;
+
+  /* --------------------------------------------------------
+     RADII — conservative; the Figma uses 4/6/8 for UI and 12 for cards
+     -------------------------------------------------------- */
+  --radius-xs:  3px;
+  --radius-sm:  4px;  /* buttons, inputs, chips */
+  --radius-md:  6px;
+  --radius-lg:  8px;
+  --radius-xl:  12px; /* cards, modals */
+  --radius-2xl: 16px;
+  --radius-pill:999px;
+
+  /* --------------------------------------------------------
+     ELEVATION — shadow system (Figma elevation page)
+     -------------------------------------------------------- */
+  --shadow-xs:  0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-sm:  0px 1px 3px 0px rgba(16, 24, 40, 0.10),
+                0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  --shadow-md:  0px 4px 8px -2px rgba(16, 24, 40, 0.10),
+                0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg:  0px 12px 16px -4px rgba(16, 24, 40, 0.08),
+                0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-xl:  0px 20px 24px -4px rgba(16, 24, 40, 0.08),
+                0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --shadow-2xl: 0px 24px 48px -12px rgba(16, 24, 40, 0.18);
+  --shadow-card:0px 1px 2px 0px rgba(42, 54, 71, 0.05);
+  --shadow-focus: 0 0 0 4px rgba(46, 149, 158, 0.20);
+
+  /* --------------------------------------------------------
+     MOTION
+     -------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:   120ms;
+  --dur-base:   180ms;
+  --dur-slow:   280ms;
+
+  /* --------------------------------------------------------
+     LAYOUT
+     -------------------------------------------------------- */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --sidebar-w:    240px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h:     64px;
+}
+
+/* ============================================================
+   Base resets + sensible defaults
+============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface-app);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-md-size);
+  line-height: var(--text-md-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   Semantic typography — apply classes directly to elements.
+   Headings use the display serif; body uses sans.
+============================================================ */
+
+.t-display-2xl, .t-display-xl, .t-display-lg,
+.t-display-md, .t-display-sm, .t-display-xs,
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--w-semibold);
+  color: var(--fg-1);
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1, .t-display-lg  { font-size: var(--display-lg-size);  line-height: var(--display-lg-lh);  font-weight: var(--w-semibold); }
+h2, .t-display-md  { font-size: var(--display-md-size);  line-height: var(--display-md-lh);  font-weight: var(--w-semibold); }
+h3, .t-display-sm  { font-size: var(--display-sm-size);  line-height: var(--display-sm-lh);  font-weight: var(--w-semibold); }
+h4, .t-display-xs  { font-size: var(--display-xs-size);  line-height: var(--display-xs-lh);  font-weight: var(--w-semibold); }
+
+.t-display-2xl { font-size: var(--display-2xl-size); line-height: var(--display-2xl-lh); font-weight: var(--w-bold); }
+.t-display-xl  { font-size: var(--display-xl-size);  line-height: var(--display-xl-lh);  font-weight: var(--w-semibold); }
+
+/* Body styles */
+p, .t-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-md-size);
+  line-height: var(--text-md-lh);
+  color: var(--fg-1);
+  margin: 0;
+}
+
+.t-ui        { font-family: var(--font-sans); font-size: var(--text-sm-size); line-height: var(--text-sm-lh); color: var(--fg-1); }
+.t-ui-strong { font-family: var(--font-sans); font-size: var(--text-sm-size); line-height: var(--text-sm-lh); color: var(--fg-1); font-weight: var(--w-semibold); }
+.t-caption   { font-family: var(--font-sans); font-size: var(--text-xs-size); line-height: var(--text-xs-lh); color: var(--fg-2); }
+.t-overline  { font-family: var(--font-sans); font-size: var(--text-xs-size); line-height: var(--text-xs-lh); color: var(--fg-2); text-transform: uppercase; letter-spacing: 0.08em; font-weight: var(--w-semibold); }
+
+.t-mono      { font-family: var(--font-mono); font-size: var(--text-sm-size); line-height: var(--text-sm-lh); }
+
+/* Muted utility colors */
+.fg-1 { color: var(--fg-1); }
+.fg-2 { color: var(--fg-2); }
+.fg-3 { color: var(--fg-3); }
+.fg-muted { color: var(--fg-muted); }
+.fg-link  { color: var(--fg-link); }
+.fg-brand { color: var(--brand-primary); }
+
+/* Links */
+a { color: var(--fg-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Focus — consistent teal ring */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
